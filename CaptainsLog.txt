@@ -9,3 +9,6 @@ I haven't had much time for this project. I'm working with the machine on settin
 
 
 Earthdate 03.12.26 - Still not much time, but for human contact. The build tools suggested by the machine swamped my unkempt laptop. This project previously had ~50kB of scripts calling maybe 200MB of Python libraries in the form of numpy and matplotlib. Working myself in C++ I would have needed less. The new tech stack pulled many GB (tripping over needing packages the bot did not suggest) before I stopped it; vcpkg is the stuff of slop before it was AI slop. The chatbot is not responsible for the bloat. We all are.
+
+
+Earthdate 06.12.26 - Had a bit of time to work on this. Getting Qt6 built locally required 55GB and took a few crashes, before I quit everything else and left just the build going. All that to get an empty window to render... Aha, clearly I should have used agents on the cloud! No wonder there's a boom in datacenter construction...
