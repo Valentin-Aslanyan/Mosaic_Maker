@@ -18,7 +18,10 @@ px_per_mm=3.0
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import matplotlib.pyplot as plt
-from PyPDF2 import PdfFileMerger
+try:
+	from PyPDF2 import PdfMerger
+except ImportError:
+	from PyPDF2 import PdfFileMerger as PdfMerger
 from copy import deepcopy
 from os import listdir
 from os.path import isfile, join, realpath, dirname
@@ -564,6 +567,14 @@ def spread_piece_multicanvas(piece_extent,limx,limy):
 		piece_height=piece_extent[idx][3]-piece_extent[idx][2]+num_spacing*2
 
 
+def number_size(font,number):
+	if not hasattr(font,'getbbox'):
+		return font.getsize(str(number))
+	left,top,right,bottom=font.getbbox(str(number))
+	# Like textsize(), include the top offset in the height.
+	return right-left,bottom
+
+
 #Use matplotlib to save a PNG image in a PDF of precise dimension
 def save_scale_PDF(PDF_size,in_image,PDF_name): #PDF_size in inches >.<
 	fig1=plt.figure(figsize=(PDF_size[0],PDF_size[1]))
@@ -708,8 +719,8 @@ if __name__ == '__main__':
 
 		num_paper_x=int(np.ceil(final_width/px_paper_x))
 		num_paper_y=int(np.ceil(final_height/px_paper_y))
-		BW_paper_merger=PdfFileMerger()
-		Natural_paper_merger=PdfFileMerger()
+		BW_paper_merger=PdfMerger()
+		Natural_paper_merger=PdfMerger()
 		for idx_pa_y in range(num_paper_y):
 			start_px_y=px_paper_y*idx_pa_y
 			for idx_pa_x in range(num_paper_x):
@@ -743,13 +754,13 @@ if __name__ == '__main__':
 
 		averaged_draw=ImageDraw.Draw(averaged_image)
 		for idx in range(len(piece_limits)):
-			txt_x,txt_y=averaged_draw.textsize(str(idx+1),font=font)
+			txt_x,txt_y=number_size(font,idx+1)
 			averaged_draw.text(((piece_limits[idx][0]+piece_limits[idx][1]-txt_x)//2,(piece_limits[idx][2]+piece_limits[idx][3]-txt_y)//2),str(idx+1),(255,0,0),font)
 		averaged_image.save("Mosaic_Numbered.png")
 
 		singlecanvas_draw=ImageDraw.Draw(singlecanvas_image)
 		for idx in range(len(singlecanvas_limits)):
-			txt_x,txt_y=averaged_draw.textsize(str(idx+1),font=font)
+			txt_x,txt_y=number_size(font,idx+1)
 			singlecanvas_draw.text(((singlecanvas_limits[idx][0]+singlecanvas_limits[idx][1]-txt_x)//2,(singlecanvas_limits[idx][2]+singlecanvas_limits[idx][3]-txt_y)//2),str(idx+1),(255,0,0),font)
 		singlecanvas_image.save("Mosaic_Pieces.png")
 

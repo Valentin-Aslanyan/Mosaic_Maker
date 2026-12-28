@@ -22,7 +22,7 @@ PDF files, which can be printed to scale (on A4 paper, for instance) are generat
 
 ## What you will need
 
-To use this, you must first install `Python3` with the `numpy`, `matplotlib` and `Image` libraries. You will also need a Photoshop or a similar image editing application, though I recommend the GNU Image Manipulation Program.
+To use this, you must first install `Python3` with the `numpy`, `matplotlib`, `Pillow` and `PyPDF2` libraries. You will also need a Photoshop or a similar image editing application, though I recommend the GNU Image Manipulation Program.
 
 1. Install Python version 3 or later for your Operating System by [downloading here](https://www.python.org/downloads/).
 
@@ -34,7 +34,7 @@ To use this, you must first install `Python3` with the `numpy`, `matplotlib` and
 
      `pip3 install matplotlib`
 
-     `pip3 install Image`
+     `pip3 install Pillow`
      
      `pip3 install PyPDF2`
 
